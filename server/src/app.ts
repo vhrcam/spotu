@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import api from './api'
+import auth from './auth'
 import { ready } from './db'
 import dev from './dev'
 
@@ -11,6 +12,7 @@ app.use(async (_c, next) => {
 })
 
 app.route('/api', api)
+app.route('/auth', auth)
 
 if (process.env.DEV === '1') app.route('/dev', dev)
 
