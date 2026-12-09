@@ -34,6 +34,15 @@ enum API {
     static func signOut() async throws { _ = try await call("POST", "api/signout") }
     static func deleteAccount() async throws { _ = try await call("DELETE", "api/me") }
 
+    #if DEBUG
+    static func devSeed() async throws -> String {
+        var request = URLRequest(url: base.appending(path: "dev/seed"))
+        request.httpMethod = "POST"
+        let (data, _) = try await URLSession.shared.data(for: request)
+        return try JSONDecoder().decode([String: String].self, from: data)["token"] ?? ""
+    }
+    #endif
+
     private static func call(_ method: String, _ path: String, _ body: [String: Any]? = nil) async throws -> Data {
         guard let token = Store.token else { throw APIError.signedOut }
         var request = URLRequest(url: base.appending(path: path), timeoutInterval: 15)
