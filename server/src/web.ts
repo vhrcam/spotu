@@ -1,7 +1,11 @@
-import { Hono } from 'hono'
+import { Hono, type Context } from 'hono'
+import { deleteCookie, getCookie } from 'hono/cookie'
 import { html } from 'hono/html'
-import { userByInvite } from './friends'
+import { db } from './db'
+import { friendsOf } from './feed'
+import { deleteUser, userByInvite } from './friends'
 import { page } from './page'
+import { userForToken } from './sessions'
 
 const web = new Hono()
 
@@ -17,6 +21,41 @@ web.get('/join/:code', async c => {
     <a class="button" href="/auth/start?invite=${inviter.invite}">Connect Spotify</a>
     <p class="small"><a href="spotu://join/${inviter.invite}">Have the app? Open spotu</a></p>
   `))
+})
+
+const cookieUser = (c: Context) => userForToken(getCookie(c, 'spotu_session'))
+
+web.get('/me', async c => {
+  const me = await cookieUser(c)
+  if (!me) return c.html(page('spotu', html`<h1>Open your invite link to connect.</h1>`))
+  const friends = await friendsOf(me.id)
+  return c.html(page('Your sharing', html`
+    <h1>You're sharing with</h1>
+    ${friends.length ? html`<ul>${friends.map(f => html`
+      <li>${f.image ? html`<img src="${f.image}" alt="">` : html`<span class="dot"></span>`}${f.name}</li>`)}
+    </ul>` : html`<p>No one yet.</p>`}
+    ${me.needs_reconnect ? html`<p>Your Spotify connection stopped working. Open your invite link again to reconnect.</p>` : ''}
+    ${me.sharing ? '' : html`<p>Sharing is paused. No one can see what you're playing.</p>`}
+    <form method="post" action="/me/sharing">
+      <button class="button${me.sharing ? ' quiet' : ''}">${me.sharing ? 'Pause sharing' : 'Turn sharing back on'}</button>
+    </form>
+    <form method="post" action="/me/delete" onsubmit="return confirm('Disconnect Spotify and delete your spotu account?')">
+      <button class="button danger">Disconnect and delete</button>
+    </form>
+  `))
+})
+
+web.post('/me/sharing', async c => {
+  const me = await cookieUser(c)
+  if (me) await db.execute({ sql: 'update users set sharing = ? where id = ?', args: [me.sharing ? 0 : 1, me.id] })
+  return c.redirect('/me', 303)
+})
+
+web.post('/me/delete', async c => {
+  const me = await cookieUser(c)
+  if (me) await deleteUser(me.id)
+  deleteCookie(c, 'spotu_session', { path: '/' })
+  return c.html(page('Deleted', html`<h1>Your spotu account is deleted.</h1><p>Spotify is disconnected and no one can see what you play.</p>`))
 })
 
 export default web
