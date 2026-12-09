@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { db } from './db'
 import { feed, meJson, personFor } from './feed'
-import { connect, disconnect, userByInvite } from './friends'
+import { connect, deleteUser, disconnect, userByInvite } from './friends'
 import { endSession, requireUser, type Auth } from './sessions'
 
 const api = new Hono<Auth>()
@@ -34,6 +34,11 @@ api.delete('/friends/:id', async c => {
 
 api.post('/signout', async c => {
   await endSession(c.get('token'))
+  return c.body(null, 204)
+})
+
+api.delete('/me', async c => {
+  await deleteUser(c.get('user').id)
   return c.body(null, 204)
 })
 
