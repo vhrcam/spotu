@@ -1,11 +1,14 @@
 import { Hono } from 'hono'
+import { setCookie } from 'hono/cookie'
 import { html } from 'hono/html'
 import { db } from './db'
+import { connect, userByInvite } from './friends'
 import { page } from './page'
 import { createSession } from './sessions'
 import { authorizeUrl, exchangeCode, hasKeys, SpotifyError, spotifyGet } from './spotify'
 import { pickImage } from './person'
-import { newId, newInvite, newToken } from './util'
+import { baseUrl, newId, newInvite, newToken } from './util'
+import { badInvite } from './web'
 
 const tenMinutes = 10 * 60 * 1000
 
@@ -15,12 +18,18 @@ auth.get('/start', async c => {
   if (!hasKeys()) {
     return c.html(page('Not set up', html`<h1>spotu isn't set up yet</h1><p>The Spotify keys in server/.env are still blank.</p>`), 500)
   }
-  if (c.req.query('client') !== 'app') return c.json({ error: 'Unknown client' }, 400)
+  const code = c.req.query('invite')
+  const inviter = code ? await userByInvite(code) : null
+  if (code && !inviter) return c.html(badInvite(), 404)
+  if (!inviter && c.req.query('client') !== 'app') return c.json({ error: 'Unknown client' }, 400)
   const state = newToken()
   const now = Date.now()
   await db.batch([
     { sql: 'delete from auth_states where created_at < ?', args: [now - tenMinutes] },
-    { sql: 'insert into auth_states (state, client, created_at) values (?, ?, ?)', args: [state, 'app', now] },
+    {
+      sql: 'insert into auth_states (state, client, invite, created_at) values (?, ?, ?, ?)',
+      args: [state, inviter ? 'web' : 'app', inviter?.invite ?? null, now],
+    },
   ], 'write')
   return c.redirect(authorizeUrl(state))
 })
@@ -43,6 +52,12 @@ async function saveUser(code: string) {
   return String(r.rows[0].id)
 }
 
+const webErrors: Record<string, string> = {
+  not_registered: "Spotify hasn't approved this account for spotu yet. Ask the person who set up spotu to add your Spotify email in the Spotify developer dashboard.",
+  denied: "Spotify wasn't connected. Open your invite link to try again.",
+  failed: 'Something went wrong connecting Spotify. Open your invite link to try again.',
+}
+
 auth.get('/callback', async c => {
   const { code, state, error } = c.req.query()
   const r = state ? await db.execute({ sql: 'delete from auth_states where state = ? returning *', args: [state] }) : null
@@ -50,7 +65,11 @@ auth.get('/callback', async c => {
   if (!s || Number(s.created_at) < Date.now() - tenMinutes) {
     return c.html(page('Link expired', html`<h1>This sign-in link expired</h1><p>Go back and try connecting Spotify again.</p>`), 400)
   }
-  const fail = (reason: string) => c.redirect(`spotu://signed-in?error=${reason}`)
+  const invite = s.invite ? String(s.invite) : null
+  const fail = (reason: string) => invite
+    ? c.html(page("Couldn't connect", html`<h1>Couldn't connect Spotify</h1><p>${webErrors[reason]}</p>
+        <a class="button quiet" href="/join/${invite}">Try again</a>`), 400)
+    : c.redirect(`spotu://signed-in?error=${reason}`)
   if (error || !code) return fail('denied')
   let userId
   try {
@@ -59,7 +78,18 @@ auth.get('/callback', async c => {
     console.error(e)
     return fail(e instanceof SpotifyError && e.status === 403 ? 'not_registered' : 'failed')
   }
-  return c.redirect(`spotu://signed-in?token=${await createSession(userId)}`)
+  const token = await createSession(userId)
+  if (!invite) return c.redirect(`spotu://signed-in?token=${token}`)
+  setCookie(c, 'spotu_session', token, {
+    httpOnly: true,
+    sameSite: 'Lax',
+    secure: baseUrl().startsWith('https'),
+    path: '/',
+    maxAge: 365 * 24 * 60 * 60,
+  })
+  const inviter = await userByInvite(invite)
+  if (inviter && inviter.id !== userId) await connect(inviter.id, userId)
+  return c.redirect('/me')
 })
 
 export default auth
