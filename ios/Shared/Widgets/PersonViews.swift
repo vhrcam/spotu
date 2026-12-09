@@ -80,7 +80,7 @@ struct Times: View {
             VStack(spacing: 4) {
                 ProgressLine(listening: listening)
                 HStack {
-                    Text(timerInterval: s.start...s.end, countsDown: false).frame(width: 44, alignment: .leading)
+                    Text(s.start, style: .timer).frame(width: 44, alignment: .leading)
                     Spacer()
                     Text(clock(track.duration / 1000))
                 }
