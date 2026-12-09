@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { db } from './db'
-import { feed, meJson } from './feed'
+import { feed, meJson, personFor } from './feed'
+import { connect, userByInvite } from './friends'
 import { requireUser, type Auth } from './sessions'
 
 const api = new Hono<Auth>()
@@ -14,6 +15,16 @@ api.patch('/me', async c => {
   if (typeof sharing !== 'boolean') return c.json({ error: 'sharing must be true or false' }, 400)
   const r = await db.execute({ sql: 'update users set sharing = ? where id = ? returning *', args: [sharing ? 1 : 0, c.get('user').id] })
   return c.json({ me: meJson(r.rows[0] as any) })
+})
+
+api.post('/friends', async c => {
+  const { code } = await c.req.json<{ code?: string }>().catch(() => ({ code: undefined }))
+  const me = c.get('user')
+  const friend = await userByInvite(code)
+  if (!friend) return c.json({ error: "That invite code doesn't work" }, 400)
+  if (friend.id === me.id) return c.json({ error: "That's your own invite code" }, 409)
+  if (!(await connect(me.id, friend.id))) return c.json({ error: "You're already connected" }, 409)
+  return c.json({ person: await personFor(friend, Date.now()) })
 })
 
 export default api
