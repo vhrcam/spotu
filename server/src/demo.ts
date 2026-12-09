@@ -1,5 +1,5 @@
 import { db } from './db'
-import type { Track } from './person'
+import type { Person, Track } from './person'
 import { createSession } from './sessions'
 import { baseUrl, newInvite } from './util'
 
@@ -67,4 +67,23 @@ export async function seed() {
   }
 
   return createSession('u_demo_me')
+}
+
+export function demoPerson(base: Pick<Person, 'id' | 'name' | 'image'>, demo: Demo, now: number): Person | null {
+  if (demo.mode === 'paused') {
+    return { ...base, state: 'paused', track: demo.track, progress: demo.progress, at: now, lastSeenAt: null }
+  }
+  if (demo.mode !== 'playing') return null
+  const tracks = demo.tracks
+  let i = 0
+  let progress = (now - demo.start) % tracks.reduce((sum, t) => sum + t.duration, 0)
+  while (progress >= tracks[i].duration) progress -= tracks[i++].duration
+  const next = []
+  let startsAt = now - progress + tracks[i].duration
+  for (let k = 1; k < tracks.length; k++) {
+    const t = tracks[(i + k) % tracks.length]
+    next.push({ track: t, startsAt })
+    startsAt += t.duration
+  }
+  return { ...base, state: 'playing', track: tracks[i], progress, at: now, lastSeenAt: null, next }
 }
