@@ -106,6 +106,7 @@ struct PersonRow: View {
                     ProgressLine(listening: shown.listening).padding(.top, 2)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }
