@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { db } from './db'
 import { feed, meJson, personFor } from './feed'
-import { connect, userByInvite } from './friends'
+import { connect, disconnect, userByInvite } from './friends'
 import { requireUser, type Auth } from './sessions'
 
 const api = new Hono<Auth>()
@@ -25,6 +25,11 @@ api.post('/friends', async c => {
   if (friend.id === me.id) return c.json({ error: "That's your own invite code" }, 409)
   if (!(await connect(me.id, friend.id))) return c.json({ error: "You're already connected" }, 409)
   return c.json({ person: await personFor(friend, Date.now()) })
+})
+
+api.delete('/friends/:id', async c => {
+  await disconnect(c.get('user').id, c.req.param('id'))
+  return c.body(null, 204)
 })
 
 export default api
