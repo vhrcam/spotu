@@ -1,0 +1,18 @@
+.DS_Store
+
+# iOS
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.build/
+.scratch/
+
+# server
+node_modules/
+.env
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.vercel/
