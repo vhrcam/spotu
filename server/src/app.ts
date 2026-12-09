@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import { ready } from './db'
+import dev from './dev'
 
 const app = new Hono()
 
@@ -7,6 +8,8 @@ app.use(async (_c, next) => {
   await ready
   await next()
 })
+
+if (process.env.DEV === '1') app.route('/dev', dev)
 
 app.notFound(c => c.json({ error: 'Not found' }, 404))
 
