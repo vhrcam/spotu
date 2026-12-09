@@ -68,7 +68,9 @@ struct PersonCell: View {
                 Cover(shown: shown, size: 52)
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 5) {
-                        AvatarView(image: shown.avatar, name: shown.name, size: 18)
+                        if shown.listening.track != nil {
+                            AvatarView(image: shown.avatar, name: shown.name, size: 18)
+                        }
                         Text(shown.name).font(.system(size: 12, weight: .semibold)).lineLimit(1)
                         Spacer(minLength: 0)
                         StatusIcon(listening: shown.listening, size: 9)
@@ -92,7 +94,9 @@ struct PersonRow: View {
                 Cover(shown: shown, size: 60)
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 6) {
-                        AvatarView(image: shown.avatar, name: shown.name, size: 20)
+                        if shown.listening.track != nil {
+                            AvatarView(image: shown.avatar, name: shown.name, size: 20)
+                        }
                         Text(shown.name).font(.system(size: 13, weight: .bold)).lineLimit(1)
                         Spacer(minLength: 0)
                         StatusIcon(listening: shown.listening, size: 10)
