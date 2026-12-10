@@ -1,6 +1,16 @@
 import { createMiddleware } from 'hono/factory'
 import { db, getUser, type User } from './db.js'
-import { newToken, sha256 } from './util.js'
+import { baseUrl, newToken, sha256 } from './util.js'
+
+export const cookieName = 'spotu_session'
+
+export const cookieOptions = () => ({
+  httpOnly: true,
+  sameSite: 'Lax' as const,
+  secure: baseUrl().startsWith('https'),
+  path: '/',
+  maxAge: 365 * 24 * 60 * 60,
+})
 
 export async function createSession(userId: string) {
   const token = newToken()

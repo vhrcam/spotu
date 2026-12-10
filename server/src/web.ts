@@ -5,7 +5,7 @@ import { db } from './db.js'
 import { friendsOf } from './feed.js'
 import { deleteUser, userByInvite } from './friends.js'
 import { page } from './page.js'
-import { userForToken } from './sessions.js'
+import { cookieName, cookieOptions, userForToken } from './sessions.js'
 
 const web = new Hono()
 
@@ -23,7 +23,7 @@ web.get('/join/:code', async c => {
   `))
 })
 
-const cookieUser = (c: Context) => userForToken(getCookie(c, 'spotu_session'))
+const cookieUser = (c: Context) => userForToken(getCookie(c, cookieName))
 
 web.get('/me', async c => {
   const me = await cookieUser(c)
@@ -54,7 +54,7 @@ web.post('/me/sharing', async c => {
 web.post('/me/delete', async c => {
   const me = await cookieUser(c)
   if (me) await deleteUser(me.id)
-  deleteCookie(c, 'spotu_session', { path: '/' })
+  deleteCookie(c, cookieName, cookieOptions())
   return c.html(page('Deleted', html`<h1>Your spotu account is deleted.</h1><p>Spotify is disconnected and no one can see what you play.</p>`))
 })
 

@@ -4,10 +4,10 @@ import { html } from 'hono/html'
 import { db } from './db.js'
 import { connect, userByInvite } from './friends.js'
 import { page } from './page.js'
-import { createSession } from './sessions.js'
+import { cookieName, cookieOptions, createSession } from './sessions.js'
 import { authorizeUrl, exchangeCode, hasKeys, SpotifyError, spotifyGet } from './spotify.js'
 import { pickImage } from './person.js'
-import { baseUrl, newId, newInvite, newToken } from './util.js'
+import { newId, newInvite, newToken } from './util.js'
 import { badInvite } from './web.js'
 
 const tenMinutes = 10 * 60 * 1000
@@ -80,13 +80,7 @@ auth.get('/callback', async c => {
   }
   const token = await createSession(userId)
   if (!invite) return c.redirect(`spotu://signed-in?token=${token}`)
-  setCookie(c, 'spotu_session', token, {
-    httpOnly: true,
-    sameSite: 'Lax',
-    secure: baseUrl().startsWith('https'),
-    path: '/',
-    maxAge: 365 * 24 * 60 * 60,
-  })
+  setCookie(c, cookieName, token, cookieOptions())
   const inviter = await userByInvite(invite)
   if (inviter && inviter.id !== userId) await connect(inviter.id, userId)
   return c.redirect('/me')
