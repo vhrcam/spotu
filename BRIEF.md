@@ -1,6 +1,6 @@
 # spotu: brief
 
-iPhone app + widgets that show what your partner and friends are playing on Spotify right now. tot's idea; name is tot's ("spotu").
+iPhone app + widgets that show what your friends are playing on Spotify right now. tot's idea; name is tot's ("spotu").
 
 ## What it does (agreed with tot)
 - Widget: the person's album cover, the song name, and their profile picture right next to the cover's corner. Spotify's rules say nothing goes on top of album art and it can't be cropped, so the picture sits beside the corner, not over it.

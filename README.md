@@ -1,8 +1,8 @@
 # spotu
 
-See what your partner and friends are playing on Spotify, right on your iPhone's Home Screen and Lock Screen.
+See what your friends are playing on Spotify, right on your iPhone's Home Screen and Lock Screen.
 
-Spotify shows your friends' listening inside the app, but nothing puts it where you look all day. spotu is a widget for that: the album cover, the song and the person's profile picture, and a tap opens the song in Spotify. It's made for couples and close friends who listen to a lot of music and like seeing what the other person has on.
+Spotify shows your friends' listening inside the app, but nothing puts it where you look all day. spotu is a widget for that: the album cover, the song and the person's profile picture, and a tap opens the song in Spotify. It's made for friends who listen to a lot of music and like seeing what each other has on.
 
 ## What it does
 
@@ -19,7 +19,7 @@ Spotify shows your friends' listening inside the app, but nothing puts it where 
 2. The app and widgets ask the server for the feed. For each person it reads Spotify's playback state and queue, works out when each queued song should start, and caches the answer for 15 seconds so several widgets refreshing at once don't each call Spotify.
 3. Widgets turn that into a timeline: one entry per song change for the next hour, and a fresh request every 15 minutes.
 
-Spotify keeps hobby apps in Development Mode: up to 5 approved accounts (added by email in the Spotify developer dashboard), the owner needs Premium, and it can't be commercial. That's plenty for a couple and a few friends, and it's why spotu isn't on the App Store.
+Spotify keeps hobby apps in Development Mode: up to 5 approved accounts (added by email in the Spotify developer dashboard), the owner needs Premium, and it can't be commercial. That's plenty for you and a few friends, and it's why spotu isn't on the App Store.
 
 ## Run it locally
 
