@@ -16,7 +16,7 @@ enum API {
     #if targetEnvironment(simulator)
     static let base = URL(string: "http://127.0.0.1:8787")!
     #else
-    static let base = URL(string: "https://spotu.vercel.app")!
+    static let base = URL(string: "https://spotu-vhrcam.vercel.app")!
     #endif
 
     static var signInURL: URL {
