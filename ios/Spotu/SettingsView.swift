@@ -28,7 +28,7 @@ struct SettingsView: View {
                         Text("When this is off, people see \"Not sharing right now\". Songs from a Spotify Private Session are never shared.")
                     }
                 }
-                Section("People") {
+                Section("Friends") {
                     if model.people.isEmpty {
                         Text("No one yet").foregroundStyle(.secondary)
                     }

@@ -11,7 +11,7 @@ struct ConnectView: View {
             Spacer()
             Bars(animated: true, size: 46)
             Text("spotu").font(.system(size: 46, weight: .heavy, design: .rounded))
-            Text("See what your people are playing on Spotify, right on your Home Screen and Lock Screen.")
+            Text("See what your friends are playing on Spotify, right on your Home Screen and Lock Screen.")
                 .font(.body)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
