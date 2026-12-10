@@ -1,4 +1,4 @@
-import { baseUrl } from './util'
+import { baseUrl } from './util.js'
 
 export class SpotifyError extends Error {
   constructor(public status: number, public code?: string) {

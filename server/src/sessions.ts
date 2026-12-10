@@ -1,6 +1,6 @@
 import { createMiddleware } from 'hono/factory'
-import { db, getUser, type User } from './db'
-import { newToken, sha256 } from './util'
+import { db, getUser, type User } from './db.js'
+import { newToken, sha256 } from './util.js'
 
 export async function createSession(userId: string) {
   const token = newToken()

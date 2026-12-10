@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
-import { coverPng } from './art'
-import { seed } from './demo'
+import { coverPng } from './art.js'
+import { seed } from './demo.js'
 
 const dev = new Hono()
 

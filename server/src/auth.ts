@@ -1,14 +1,14 @@
 import { Hono } from 'hono'
 import { setCookie } from 'hono/cookie'
 import { html } from 'hono/html'
-import { db } from './db'
-import { connect, userByInvite } from './friends'
-import { page } from './page'
-import { createSession } from './sessions'
-import { authorizeUrl, exchangeCode, hasKeys, SpotifyError, spotifyGet } from './spotify'
-import { pickImage } from './person'
-import { baseUrl, newId, newInvite, newToken } from './util'
-import { badInvite } from './web'
+import { db } from './db.js'
+import { connect, userByInvite } from './friends.js'
+import { page } from './page.js'
+import { createSession } from './sessions.js'
+import { authorizeUrl, exchangeCode, hasKeys, SpotifyError, spotifyGet } from './spotify.js'
+import { pickImage } from './person.js'
+import { baseUrl, newId, newInvite, newToken } from './util.js'
+import { badInvite } from './web.js'
 
 const tenMinutes = 10 * 60 * 1000
 

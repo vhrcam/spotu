@@ -1,11 +1,11 @@
 import { Hono, type Context } from 'hono'
 import { deleteCookie, getCookie } from 'hono/cookie'
 import { html } from 'hono/html'
-import { db } from './db'
-import { friendsOf } from './feed'
-import { deleteUser, userByInvite } from './friends'
-import { page } from './page'
-import { userForToken } from './sessions'
+import { db } from './db.js'
+import { friendsOf } from './feed.js'
+import { deleteUser, userByInvite } from './friends.js'
+import { page } from './page.js'
+import { userForToken } from './sessions.js'
 
 const web = new Hono()
 

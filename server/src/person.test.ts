@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { playbackPerson } from './person'
+import { playbackPerson } from './person.js'
 
 const base = { id: 'u_sam', name: 'Sam', image: null }
 const at = 1_000_000

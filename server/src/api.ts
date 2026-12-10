@@ -1,8 +1,8 @@
 import { Hono } from 'hono'
-import { db } from './db'
-import { feed, meJson, personFor } from './feed'
-import { connect, deleteUser, disconnect, userByInvite } from './friends'
-import { endSession, requireUser, type Auth } from './sessions'
+import { db } from './db.js'
+import { feed, meJson, personFor } from './feed.js'
+import { connect, deleteUser, disconnect, userByInvite } from './friends.js'
+import { endSession, requireUser, type Auth } from './sessions.js'
 
 const api = new Hono<Auth>()
 

@@ -1,4 +1,4 @@
-import { db, type User } from './db'
+import { db, type User } from './db.js'
 
 export async function userByInvite(code: unknown) {
   if (typeof code !== 'string') return null

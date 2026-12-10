@@ -1,8 +1,8 @@
-import { db, type User } from './db'
-import { demoPerson } from './demo'
-import { playbackPerson, type Person } from './person'
-import { refreshTokens, SpotifyError, spotifyGet } from './spotify'
-import { baseUrl } from './util'
+import { db, type User } from './db.js'
+import { demoPerson } from './demo.js'
+import { playbackPerson, type Person } from './person.js'
+import { refreshTokens, SpotifyError, spotifyGet } from './spotify.js'
+import { baseUrl } from './util.js'
 
 export const meJson = (u: User) => ({
   id: u.id,

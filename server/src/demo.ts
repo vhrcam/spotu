@@ -1,7 +1,7 @@
-import { db } from './db'
-import type { Person, Track } from './person'
-import { createSession } from './sessions'
-import { baseUrl, newInvite } from './util'
+import { db } from './db.js'
+import type { Person, Track } from './person.js'
+import { createSession } from './sessions.js'
+import { baseUrl, newInvite } from './util.js'
 
 function track(n: number, name: string, artists: string, album: string, duration: number): Track {
   return {
