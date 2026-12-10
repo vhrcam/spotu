@@ -98,3 +98,8 @@ XcodeGen project in `ios/` (`project.yml`, generated `Spotu.xcodeproj` committed
 
 ## Status
 - Dec 9: brief written, folders created. Server: 0427c6. iOS: 0b7c13.
+- Dec 9: server done (all 3 steps, last commit 91c3496). Real Spotify sign-in only tested against a fake Spotify so far.
+- Dec 9: iOS done: Connect screen, live list (bars bounce, songs roll over on time), add someone, settings (sharing switch, remove, widget steps, sign out, delete), app icon. Widgets: Now playing (small, medium, lock screen rectangular/circular/inline) and Everyone (medium, large). Checked on the simulator home screen against `/dev/seed`.
+- iOS notes: `Text(timerInterval:)` and a live progress bar in a row with no set width both looped SwiftUI at 100% CPU, so the widgets use `Text(date, style: .timer)` and fixed-width rows. Debug-only: "Use demo data" button, `-demo` and `-gallery N` launch arguments, Settings → Widget gallery.
+- Widget check without computer use: a throwaway XCUITest in `ios/.scratch/uitest` drives SpringBoard (long-press, Edit, Add Widget, search "spotu", Add Widget). `TEST_RUNNER_SWIPES=3` picks the Everyone large widget.
+- Waiting on tot: Spotify app in the developer dashboard + keys in `server/.env`, then a deploy decision (GitHub repo, Vercel + Turso). The device build points at `https://spotu.vercel.app` as a placeholder until then.
