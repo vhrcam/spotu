@@ -24,7 +24,7 @@ export type User = {
   created_at: number
 }
 
-export const ready = db.batch([
+const schema = [
   `create table if not exists users (
     id text primary key,
     spotify_id text unique,
@@ -58,7 +58,17 @@ export const ready = db.batch([
     invite text,
     created_at integer not null
   )`,
-], 'write')
+]
+
+let migrated: Promise<unknown> | undefined
+
+export function migrate() {
+  migrated ??= db.batch(schema, 'write').catch(e => {
+    migrated = undefined
+    throw e
+  })
+  return migrated
+}
 
 export async function getUser(id: string) {
   const r = await db.execute({ sql: 'select * from users where id = ?', args: [id] })

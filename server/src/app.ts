@@ -1,14 +1,14 @@
 import { Hono } from 'hono'
 import api from './api.js'
 import auth from './auth.js'
-import { ready } from './db.js'
+import { migrate } from './db.js'
 import dev from './dev.js'
 import web from './web.js'
 
 const app = new Hono()
 
 app.use(async (_c, next) => {
-  await ready
+  await migrate()
   await next()
 })
 
