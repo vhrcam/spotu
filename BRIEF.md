@@ -22,7 +22,7 @@ iPhone app + widgets that show what your partner and friends are playing on Spot
 - Read the vault's `About/Working Style.md` before writing code.
 - Commit as you go: build one piece, check it works, commit it. One thing per commit (a sentence without "and"), short verb-first message, no period.
 - Commit only your own paths: `git add <paths> && git commit -m "..." -- <paths>` (the git index is shared).
-- No Co-Authored-By or any Claude credit in commits.
+- No co-author trailers in commits.
 - No pushing, no GitHub repo, no deploys. tot decides those.
 - Never print secrets in chat. `server/.env` is gitignored (already created with blank slots for tot to paste the Spotify keys into).
 
