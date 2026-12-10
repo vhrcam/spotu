@@ -1,9 +1,11 @@
-import { createClient } from '@libsql/client'
+import type { Client } from '@libsql/client'
 
-export const db = createClient({
-  url: process.env.DATABASE_URL || 'file:dev.db',
-  authToken: process.env.DATABASE_TOKEN || undefined,
-})
+const url = process.env.DATABASE_URL || 'file:dev.db'
+
+// The native client can't be traced into a Vercel function, so remote databases use the web client.
+const { createClient } = url.startsWith('file:') ? await import('@libsql/client') : await import('@libsql/client/web')
+
+export const db: Client = createClient({ url, authToken: process.env.DATABASE_TOKEN || undefined })
 
 export type User = {
   id: string
