@@ -39,7 +39,6 @@ struct AvatarView: View {
         }
         .frame(width: size, height: size)
         .clipShape(Circle())
-        .overlay(Circle().stroke(.white.opacity(0.85), lineWidth: max(1, size * 0.05)))
         .shadow(color: .black.opacity(0.35), radius: size * 0.12, y: size * 0.06)
     }
 }
