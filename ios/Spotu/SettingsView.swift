@@ -4,6 +4,7 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var confirmDelete = false
+    @State private var sharing = true
 
     var body: some View {
         NavigationStack {
@@ -19,11 +20,12 @@ struct SettingsView: View {
                         }
                     }
                     Section {
-                        Toggle("Share what I'm playing", isOn: Binding(
-                            get: { me.sharing },
-                            set: { on in Task { await model.setSharing(on) } }
-                        ))
-                        .tint(.playing)
+                        Toggle("Share what I'm playing", isOn: $sharing)
+                            .tint(.playing)
+                            .onAppear { sharing = me.sharing }
+                            .onChange(of: sharing) { _, on in
+                                if on != model.me?.sharing { Task { await model.setSharing(on) } }
+                            }
                     } footer: {
                         Text("When this is off, people see \"Not sharing right now\". Songs from a Spotify Private Session are never shared.")
                     }
