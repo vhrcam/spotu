@@ -134,7 +134,7 @@ struct PersonRectangular: View {
                 HStack(spacing: 4) {
                     Text(shown.name).font(.system(size: 15, weight: .bold)).widgetAccentable()
                     if shown.listening.isPlaying {
-                        Image(systemName: "waveform").font(.system(size: 11, weight: .bold))
+                        LiveBars(size: 11)
                     }
                 }
                 if let track = shown.listening.track {

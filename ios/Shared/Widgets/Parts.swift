@@ -76,13 +76,30 @@ struct Bars: View {
     }
 }
 
+struct LiveBars: View {
+    var size: CGFloat = 12
+
+    var body: some View {
+        let start = Calendar.current.startOfDay(for: .now)
+        HStack(alignment: .bottom, spacing: size * 0.12) {
+            ForEach([0.0, 3.34, 6.67], id: \.self) { offset in
+                Text(start.addingTimeInterval(-offset), style: .timer)
+                    .font(.custom("SpotuBars-Regular", fixedSize: size))
+                    .foregroundStyle(Color.playing)
+                    .frame(width: size * 0.24, height: size, alignment: .bottom)
+            }
+        }
+        .frame(width: size, height: size, alignment: .bottom)
+    }
+}
+
 struct StatusIcon: View {
     var listening: Listening
     var size: CGFloat = 11
 
     var body: some View {
         switch listening {
-        case .playing: Bars(size: size)
+        case .playing: LiveBars(size: size)
         case .paused: Image(systemName: "pause.fill").font(.system(size: size * 0.85, weight: .bold)).foregroundStyle(.white.opacity(0.7))
         case .idle: Image(systemName: "clock").font(.system(size: size * 0.85, weight: .semibold)).foregroundStyle(.white.opacity(0.6))
         case .off: Image(systemName: "eye.slash").font(.system(size: size * 0.85, weight: .semibold)).foregroundStyle(.white.opacity(0.6))

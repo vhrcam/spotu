@@ -42,7 +42,7 @@ struct PeopleLarge: View {
                 let playing = people.filter { $0.listening.isPlaying }.count
                 if playing > 0 {
                     HStack(spacing: 5) {
-                        Bars(size: 10)
+                        LiveBars(size: 10)
                         Text("\(playing) listening").font(.system(size: 12, weight: .semibold)).foregroundStyle(.white.opacity(0.75))
                     }
                 }
