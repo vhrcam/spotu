@@ -4,6 +4,7 @@ import WidgetKit
 
 struct WidgetGallery: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
     @State private var page = WidgetGallery.startPage
 
     var body: some View {
@@ -25,6 +26,13 @@ struct WidgetGallery: View {
         .padding(.horizontal, 16)
         .navigationTitle("Widget gallery")
         .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(true)
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button { dismiss() } label: { Image(systemName: "chevron.left").fontWeight(.semibold) }
+            }
+            .plainBackground()
+        }
     }
 
     @ViewBuilder private func content(_ shown: [Shown], _ date: Date) -> some View {

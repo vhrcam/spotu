@@ -49,7 +49,7 @@ struct AddPeopleView: View {
             .navigationTitle("Add someone")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }.plainBackground()
             }
         }
     }

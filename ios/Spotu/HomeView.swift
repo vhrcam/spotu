@@ -33,9 +33,11 @@ struct HomeView: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { settings = true } label: { Image(systemName: "gearshape") }
                 }
+                .plainBackground()
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { adding = true } label: { Image(systemName: "person.badge.plus") }
                 }
+                .plainBackground()
             }
             .sheet(isPresented: $adding) { AddPeopleView() }
             .sheet(isPresented: $settings) { SettingsView() }
