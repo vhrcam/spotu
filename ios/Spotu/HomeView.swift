@@ -28,7 +28,7 @@ struct HomeView: View {
                 .padding(16)
             }
             .refreshable { await model.refresh() }
-            .navigationTitle("spotu")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { settings = true } label: { Image(systemName: "gearshape") }
